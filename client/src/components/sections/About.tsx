@@ -2,17 +2,17 @@ import { motion } from "framer-motion";
 import { content } from "@/content/content";
 
 const stats = [
-  { value: "23", label: "OpsPilot AI REST endpoints" },
-  { value: "43", label: "OpsPilot AI unit and integration tests" },
-  { value: "288/s", label: "Requests sustained in load test" },
-  { value: "531", label: "LeetCode problems solved" },
+  { value: "10", label: "GoOn services using REST, gRPC, Kafka" },
+  { value: "1,000", label: "concurrent decisions · 20 rides · one winner per ride · 0 server errors" },
+  { value: "119 → 327", label: "GPS JMeter req/s · 3 replicas · p95 249 → 180 ms · 0% errors · one laptop" },
+  { value: "200 → 1", label: "same-key idempotency requests created one ride" },
 ];
 
 const strengths = [
   "Java 17, Spring Boot & Spring Security",
   "Role-safe APIs and access control",
-  "Kafka delivery guarantees & Redis caching",
-  "Load testing and measurable performance",
+  "Kafka delivery guarantees & Redis GEO",
+  "Concurrency control, idempotency & load testing",
 ];
 
 const fade = (delay = 0) => ({ initial: { opacity: 0, y: 20 }, whileInView: { opacity: 1, y: 0 }, viewport: { once: true, margin: "-80px" }, transition: { duration: .7, delay, ease: [0.16, 1, 0.3, 1] as [number, number, number, number] } });

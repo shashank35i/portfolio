@@ -18,7 +18,7 @@ export function Recognition() {
         <div>
           <motion.div {...fade(.05)} className="mb-5 flex items-center justify-between border-b border-black/15 pb-3"><h3 className="font-mono text-[10px] uppercase tracking-[.22em] text-[#7b766e]">Certifications</h3></motion.div>
           <div>{certs.map((cert, index) => <motion.article key={cert.title} {...fade(.08 + index * .08)} className="group border-b border-black/10 py-5 first:pt-3">
-            <p className="max-w-sm text-[15px] font-semibold leading-6">{cert.title}</p><div className="mt-2 flex items-center justify-between text-[11px] text-[#7c786f]"><span>{cert.issuer}</span><span className="font-mono">{cert.year}</span></div>
+            {cert.url ? <a href={cert.url} target="_blank" rel="noopener noreferrer" className="inline-flex max-w-sm items-center gap-2 text-[15px] font-semibold leading-6 transition hover:text-[#bd472b] focus-visible:outline-2 focus-visible:outline-[#bd472b]">{cert.title}<ArrowUpRight className="h-3.5 w-3.5 shrink-0" /></a> : <p className="max-w-sm text-[15px] font-semibold leading-6">{cert.title}</p>}<div className="mt-2 flex items-center justify-between text-[11px] text-[#7c786f]"><span>{cert.issuer}</span>{"year" in cert && typeof cert.year === "string" ? <span className="font-mono">{cert.year}</span> : null}</div>
           </motion.article>)}</div>
         </div>
 
@@ -27,7 +27,7 @@ export function Recognition() {
           <div className="divide-y divide-black/10 border-b border-black/10">{hacks.map((item, index) => <motion.article key={item.title} {...fade(.08 + index * .07)} className="grid gap-3 py-5 sm:grid-cols-[76px_1fr_auto] sm:items-start sm:gap-5">
             <span className="font-mono text-[11px] text-[#bd472b]">{item.year}</span>
             <div><h4 className="text-[15px] font-semibold">{item.title}</h4><p className="mt-1 text-[12px] font-medium text-[#6b4b3d]">{item.award}</p>{item.summary && <p className="mt-2 max-w-lg text-[12px] leading-5 text-[#77736c]">{item.summary}</p>}</div>
-            {item.title.includes("LeetCode") && <a href={content.contact.socials.leetcode} target="_blank" rel="noopener noreferrer" aria-label="View LeetCode profile" className="flex h-8 w-8 items-center justify-center border border-black/15 text-[#767168] transition hover:border-[#bd472b] hover:text-[#bd472b] focus-visible:outline-2 focus-visible:outline-[#bd472b]"><ArrowUpRight className="h-4 w-4" /></a>}
+            {(item.url || item.title.includes("LeetCode")) && <a href={item.url || content.contact.socials.leetcode} target="_blank" rel="noopener noreferrer" aria-label={item.title.includes("LeetCode") ? "View Weekly Contest 519 ranking" : `View ${item.title} credential`} className="flex h-8 w-8 items-center justify-center border border-black/15 text-[#767168] transition hover:border-[#bd472b] hover:text-[#bd472b] focus-visible:outline-2 focus-visible:outline-[#bd472b]"><ArrowUpRight className="h-4 w-4" /></a>}
           </motion.article>)}</div>
         </div>
       </div>

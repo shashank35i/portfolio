@@ -66,7 +66,7 @@ export const content = {
     name: "Shashank Preetham",
     title: "Java & Backend Software Engineer",
     tagline:
-      "I build Java and Spring Boot microservices, with a focus on system design, distributed event flows, and reliable APIs. My work with Kafka, Redis, and JWT security is backed by automated tests and load benchmarks.",
+      "I design Java microservices and distributed workflows with Spring Boot, Kafka, Redis, and gRPC. Recent work includes a 10-service ride-hailing platform, race-safe booking flows, and load-tested GPS ingestion.",
     cta: {
       primary: "View flagship work",
       secondary: "Download Resume",
@@ -75,64 +75,120 @@ export const content = {
   about: {
     paragraphs: [
       "I’m a Java-focused software engineer. I graduated in June 2026 with a B.E. in Computer Science and Engineering from Saveetha School of Engineering (CGPA 8.5).",
-      "At 9X IT Solutions, I migrated Spring Boot APIs to stateless JWT authentication, centralized role-based authorization, and improved admin APIs with DTO projections and pagination. JMeter testing showed about 25% lower average response time and 20% higher throughput.",
-      "For OpsPilot AI, I built a 23-endpoint incident-response backend with a Kafka transactional outbox and at-least-once delivery, plus Redis caching. BookMyTicket brings my work to Android, with Razorpay payments, QR entry validation, and OCR that reached 93% exact match across 500 labeled plate images.",
+      "At 9X IT Solutions, I migrated Spring Boot APIs from session authentication to stateless JWT and centralized user, moderator, and admin authorization. DTO projections cut admin API payloads by 23%; pagination was associated with about 25% lower average latency and 20% higher throughput in JMeter tests.",
+      "GoOn is my largest distributed-systems project: 10 Spring Boot services coordinate ride offers, driver assignment, live location, and payments through REST, gRPC, Kafka, Redis, and Keycloak. In documented race tests, each ride had one winner across 1,000 concurrent decisions on 20 rides, with zero server errors. I also built OpsPilot-AI and BookMyTicket.",
     ],
-    now: "Recent work spans a 9X IT Solutions software engineering internship and OpsPilot AI, a Spring Boot incident-response platform with measured load-test results.",
+    now: "Java backend engineer focused on microservices, system design, and distributed systems, with measured work across GoOn, OpsPilot-AI, and internship APIs.",
   },
   skills: {
     categories: [
       {
-        name: "Java Backend",
+        name: "Languages",
+        skills: ["Java", "SQL", "JavaScript", "C++"],
+        icon: LayoutTemplate,
+      },
+      {
+        name: "Backend & APIs",
         skills: [
-          "Java 17",
           "Spring Boot",
           "Spring Security",
+          "JWT / RBAC",
+          "OAuth2 / Keycloak",
           "REST APIs",
+          "gRPC",
           "JUnit",
           "Mockito",
         ],
         icon: LayoutTemplate,
       },
       {
-        name: "Messaging & Data",
+        name: "Distributed Systems",
         skills: [
           "Apache Kafka",
-          "Redis",
+          "Redis / Redis GEO",
           "MySQL",
           "Firebase",
           "Transactional Outbox",
           "WebSockets / STOMP",
+          "System design",
+          "Idempotency & concurrency control",
         ],
         icon: Server,
       },
       {
-        name: "Cloud & Delivery",
+        name: "Cloud & Reliability",
         skills: [
           "AWS",
           "Docker",
           "GitHub Actions",
           "CI/CD",
-          "Load Testing",
-          "Observability",
+          "Linux / Bash",
+          "JMeter",
+          "Postman",
+          "Git",
         ],
         icon: Terminal,
       },
       {
-        name: "Architecture",
+        name: "Application Development",
         skills: [
-          "React / TypeScript",
+          "React / Vite",
           "Android / Java",
-          "Event-Driven Flows",
-          "Schema Design",
-          "Idempotency",
-          "Performance Tuning",
+          "Firebase",
         ],
         icon: Layers,
       },
     ] as SkillCategory[],
   },
   projects: [
+    {
+      id: "goon",
+      title: "GoOn — Ride-Hailing Microservices Platform",
+      shortDescription:
+        "A 10-service ride-hailing backend built around race-safe driver assignment, idempotent booking, recoverable Kafka events, and horizontally scaled GPS ingestion.",
+      description:
+        "Designed a distributed ride-hailing platform in Java and Spring Boot. Services communicate through REST, gRPC, Kafka, and STOMP WebSockets, with service-owned persistence, Redis GEO for nearby-driver discovery, and Keycloak OAuth2 for service-to-service authentication.",
+      tags: ["Java", "Microservices", "Distributed Systems", "System Design"],
+      techStack: ["Java", "Spring Boot", "Apache Kafka", "Redis GEO", "MySQL", "gRPC", "STOMP WebSockets", "Keycloak", "Docker", "Spring Cloud Gateway"],
+      role: "Backend / Distributed Systems Engineer",
+      links: {
+        github: "https://github.com/shashank35i/GoOn---Ride-Hailing-Microservices-Platform",
+      },
+      image: "",
+      highlights: [
+        "Built 10 services with REST/gRPC/Kafka communication, service-owned data, Redis GEO driver discovery, and Keycloak OAuth2 service authentication.",
+        "Prevented competing ride offers from assigning one driver twice using pessimistic row locks in Ride-then-Offer order and a unique driver-assignment constraint.",
+        "Across 1,000 concurrent accept/decline calls on 20 rides, tests produced one winner per ride and zero server errors; 10 one-driver/two-ride races produced zero double bookings.",
+        "Idempotency keys, a transactional outbox, and a one-active-ride-per-customer database claim made 200 same-key requests create one ride.",
+        "After RideService was force-killed mid-load, all 194 acknowledged bookings reached Kafka; replay produced zero duplicate offers.",
+        "For GPS ingestion, three Docker replicas behind Spring Cloud Gateway with parallel Kafka publishing increased JMeter throughput from 119 to 327 req/s and reduced p95 from 249 to 180 ms, with 0% errors on one laptop.",
+      ],
+      metrics: [
+        "1 winner per ride · 1,000 concurrent decisions across 20 rides · 0 server errors",
+        "0 double bookings · 10 one-driver/two-ride races",
+        "200 same-key requests created 1 ride",
+        "GPS JMeter: 119 → 327 req/s · 3 replicas · p95 249 → 180 ms · 0% errors · one laptop",
+      ],
+      caseStudy: {
+        problem:
+          "A ride-hailing flow has to make competing driver offers safe under concurrency while still recovering acknowledged bookings when a service or event consumer fails.",
+        approach:
+          "I split the platform into 10 services and combined pessimistic locking, a unique assignment constraint, customer-level active-ride claims, idempotency keys, and a transactional outbox. Redis GEO supports nearby-driver lookup; Kafka and STOMP carry asynchronous and live updates.",
+        architecture:
+          "REST and gRPC service APIs; Kafka event delivery; MySQL service-owned persistence; Redis GEO; Keycloak OAuth2 service identity; Docker replicas behind Spring Cloud Gateway.",
+        results: [
+          "1,000 concurrent accept/decline calls across 20 rides: one winner per ride and zero server errors.",
+          "10 one-driver/two-ride races: zero double bookings.",
+          "200 requests with one idempotency key: one ride created.",
+          "Force-kill recovery test: all 194 acknowledged bookings reached Kafka; replay created zero duplicate offers.",
+          "GPS JMeter test: 119 to 327 req/s, p95 249 to 180 ms, and 0% errors using three Docker replicas on one laptop.",
+        ],
+        learnings: [
+          "A lock order and a database uniqueness constraint make concurrency safety explicit rather than timing-dependent.",
+          "An outbox plus idempotency lets the system recover without duplicating acknowledged work.",
+        ],
+      },
+    },
     {
       id: "dentraos",
       title: "DentraOS",
@@ -198,6 +254,7 @@ export const content = {
         "Apache Kafka",
         "Redis",
         "MySQL",
+        "Gemini",
         "WebSockets/STOMP",
         "AWS",
         "Docker",
@@ -206,19 +263,20 @@ export const content = {
       role: "Backend / Full-Stack Engineer",
       links: {
         github: "https://github.com/shashank35i/OpsPilot-AI",
-        demo: "https://opspilot-ai.pages.dev/",
+        demo: "https://d231036zukeq44.cloudfront.net",
       },
       image: "/projects/opspilot-demo.gif",
       highlights: [
         "Designed 23 secure REST endpoints for incident, ownership, SLA, and analytics workflows.",
         "Built an at-least-once Kafka pipeline with transactional outbox, retries, DLT, and deduplication.",
-        "Used Redis to reduce repeated database reads by 86.9% and dashboard latency by 82%.",
+        "Redis cache-aside reduced repeated MySQL reads by 86.9% and average dashboard latency by 82%.",
+        "Gemini flags incident-severity mismatches for human review and generates incident summaries and troubleshooting recommendations.",
         "Validated behavior with 43 JUnit/Mockito tests and a 15,000-request load run.",
       ],
       metrics: [
-        "288 req/s · zero failures",
-        "86.9% fewer repeated DB reads",
-        "82% lower dashboard latency",
+        "288 req/s · 15,000 dashboard requests · 50 concurrent clients · zero failures",
+        "86.9% fewer repeated MySQL reads · dashboard cache-aside workload",
+        "82% lower average dashboard latency · dashboard cache-aside workload",
         "43 automated tests",
       ],
       caseStudy: {
@@ -443,10 +501,9 @@ export const content = {
       period: "Oct 2025 - Mar 2026",
       description: [
         "Migrated Spring Boot REST APIs from session-based authentication to stateless JWT with protected-request token validation.",
-        "Centralized user, moderator, and admin RBAC in Spring Security authorization rules, eliminating duplicated controller-level access checks.",
+        "Centralized user, moderator, and admin RBAC in Spring Security authorization rules across three controllers, replacing duplicated controller-level access checks.",
         "Optimized Admin Dashboard queries with DTO projections, reducing API response payload size by 23%.",
-        "Added pagination to the admin user API and benchmarked updated APIs with JMeter after analyzing MySQL EXPLAIN plans.",
-        "Reduced average response time by ~25% and increased throughput by ~20%.",
+        "Added pagination to the admin user API. JMeter tests of the updated APIs showed about 25% lower average response time and 20% higher throughput.",
       ],
       skills: ["Java", "Spring Boot", "Spring Security", "JWT", "RBAC", "MySQL", "JMeter"],
     },
@@ -455,17 +512,16 @@ export const content = {
     {
       id: "edu-1",
       degree: "B.E. in Computer Science and Engineering",
-      school: "Saveetha School of Engineering",
-      period: "Jul 2022 - Jun 2026",
+      school: "Saveetha School of Engineering · Chennai",
+      period: "Graduated June 2026",
       details: [
         "CGPA: 8.5 / 10",
-        "Coursework: Data Structures & Algorithms, Applied Statistics, Linear Algebra, ML & AI Fundamentals.",
       ],
     },
     {
       id: "edu-2",
       degree: "Intermediate (MPC)",
-      school: "Krishnaveni Junior College",
+      school: "Krishnaveni Junior College · Kothagudem",
       period: "May 2022",
       details: [
         "CGPA: 9.4 / 10",
@@ -477,42 +533,44 @@ export const content = {
       {
         title: "Oracle Certified Java SE 17 Developer (1Z0-829)",
         issuer: "Oracle",
-        year: "2025",
+        url: "https://catalog-education.oracle.com/ords/certview/sharebadge?id=78B30B82628258B884E8C13041AD0EF603C872322708222C04E1A11355B843CF",
       },
       {
         title: "AWS Certified Cloud Practitioner",
         issuer: "Amazon Web Services",
-        year: "2025",
+        url: "https://www.credly.com/badges/8ee6a070-384f-49de-8ad0-ae9eff94f60d/public_url",
       },
     ],
     hackathons: [
       {
-        title: "Adobe India Hackathon (Unstop)",
+        title: "Adobe India Hackathon",
         award: "Finalist",
-        year: "2026",
         summary:
-          "Selected as a finalist in Adobe India’s national hackathon.",
+          "Finalist in the Adobe India Hackathon.",
       },
       {
         title: "YuKeSong2025",
         award: "Winner",
         year: "2025",
         summary: "Won YuKeSong2025 for applied engineering and product execution.",
+        url: "https://drive.google.com/file/d/1NvlboR7oCccHU48Fu5SXeq5ftVamBuJn/view?usp=drive_link",
       },
       {
         title: "LeetCode Knight",
-        award: "1915 rating · Top 4.24%",
+        award: "Knight · Weekly Contest 519: rank 272 of 41,784 (top 1%)",
         year: "2026",
-        summary: "Earned the LeetCode Knight badge with 531 problems solved.",
+        summary: "Contest result, global ranking.",
+        url: "https://leetcode.com/contest/weekly-contest-519/ranking/?region=global_v2",
       },
     ],
   },
   contact: {
     email: "shashankpendyala3549@gmail.com",
+    phone: "+91 9866628716",
     socials: {
       github: "https://github.com/shashank35i",
       linkedin: "https://www.linkedin.com/in/shashank35i/",
-      leetcode: "https://leetcode.com/u/shashank3549/",
+      leetcode: "https://leetcode.com/u/shashank35i/",
     },
   },
 };

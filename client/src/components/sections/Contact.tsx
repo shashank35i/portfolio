@@ -6,7 +6,7 @@ import { useLocation } from "wouter";
 const profileLinks = [
   { label: "GitHub", detail: "Code & repositories", href: content.contact.socials.github, icon: Github },
   { label: "LinkedIn", detail: "Experience & network", href: content.contact.socials.linkedin, icon: Linkedin },
-  { label: "LeetCode", detail: "Knight · 531 solved", href: content.contact.socials.leetcode, icon: Code2 },
+  { label: "LeetCode", detail: "Knight · Weekly Contest 519: rank 272 / 41,784", href: content.contact.socials.leetcode, icon: Code2 },
 ];
 
 const fade = (delay = 0) => ({ initial: { opacity: 0, y: 22 }, whileInView: { opacity: 1, y: 0 }, viewport: { once: true, margin: "-60px" }, transition: { duration: .65, delay, ease: [0.16, 1, 0.3, 1] as [number, number, number, number] } });
@@ -28,6 +28,7 @@ export function Contact() {
           <a href={emailComposeUrl} target="_blank" rel="noopener noreferrer" aria-label={`Compose an email to ${content.contact.email} in Gmail`} className="group mt-8 flex max-w-2xl items-center justify-between border-y border-white/20 py-5 text-white transition hover:border-[#f26946] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#f26946]">
             <span className="flex min-w-0 items-center gap-3"><Mail className="h-4 w-4 shrink-0 text-[#f26946]"/><span className="truncate text-[14px] font-medium sm:text-lg">{content.contact.email}</span></span><ArrowRight className="ml-4 h-5 w-5 shrink-0 text-white/40 transition group-hover:translate-x-1 group-hover:text-[#f26946]" />
           </a>
+          <a href={`tel:${content.contact.phone.replace(/\s/g, "")}`} className="mt-3 inline-flex items-center gap-2 text-[13px] text-white/65 transition hover:text-[#f26946] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#f26946]">{content.contact.phone}</a>
           <div className="mt-7 flex flex-wrap items-center gap-x-7 gap-y-3 font-mono text-[10px] uppercase tracking-[.16em] text-white/40"><span>Hyderabad, India</span><span>Java · Backend · Full-stack</span></div>
           <div className="mt-10 border-t border-white/[.12] pt-5">
             <p className="font-mono text-[9px] uppercase tracking-[.22em] text-white/50">Questions about my work?</p>

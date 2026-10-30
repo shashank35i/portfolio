@@ -6,19 +6,19 @@ import * as THREE from "three";
 import type { OrbitControls as OrbitControlsImpl } from "three-stdlib";
 import { content } from "@/content/content";
 
-const orbitSkills = ["Java", "Spring Boot", "Kafka", "Redis", "MySQL", "AWS", "Docker", "React", "Android", "Firebase"];
+const orbitSkills = ["Java", "Spring Boot", "Kafka", "Redis GEO", "MySQL", "gRPC", "Keycloak", "Docker", "AWS", "WebSockets"];
 const orbitColors = ["#67e8f9", "#86efac", "#fbbf24", "#fb7185", "#60a5fa", "#f59e0b", "#38bdf8", "#a78bfa", "#34d399", "#fcd34d"];
 const skillDetails = [
-  "Java is the foundation for Shashank’s backend work, including the service and API features developed during his 9X IT Solutions internship.",
-  "Spring Boot powers the REST APIs and backend services in OpsPilot-AI and his internship experience.",
-  "Kafka supports asynchronous event delivery in OpsPilot-AI, including its at-least-once processing pipeline.",
-  "Redis is used for cache-aside reads in OpsPilot-AI to reduce repeated database work.",
-  "MySQL stores transactional application data for OpsPilot-AI, including the transactional outbox workflow.",
-  "AWS is part of the deployment stack used to run and deliver OpsPilot-AI.",
-  "Docker packages the backend application for consistent deployment and CI workflows.",
-  "React is used to build this portfolio and its interactive web experiences.",
-  "Android and Java are used for BookMyTicket, a multi-role ticketing and parking application.",
-  "Firebase Realtime Database supports live application data in BookMyTicket.",
+  "Java is the primary language across the 10-service GoOn ride-hailing platform, OpsPilot-AI, and Shashank’s 9X IT Solutions internship.",
+  "Spring Boot is used across GoOn’s 10 services and the REST APIs for OpsPilot-AI and 9X IT Solutions.",
+  "GoOn uses Kafka for service events and recovery; OpsPilot-AI uses an outbox-backed, at-least-once notification pipeline with retries and a dead-letter topic.",
+  "Redis GEO supports nearby-driver lookup in GoOn. OpsPilot-AI uses Redis cache-aside for its dashboard workload.",
+  "GoOn and OpsPilot-AI use MySQL for service and transactional data. GoOn uses a database claim and unique constraint in race-safe booking flows.",
+  "GoOn service APIs use gRPC alongside REST and Kafka. Its GPS-ingestion test used three replicas behind Spring Cloud Gateway.",
+  "Keycloak OAuth2 provides service-to-service authentication in GoOn.",
+  "Docker runs GoOn’s three GPS-ingestion replicas in the JMeter benchmark and packages services for deployment.",
+  "AWS is in the OpsPilot-AI deployment stack, including EC2, RDS, S3, and CloudFront.",
+  "STOMP WebSockets carry live ride updates in GoOn and incident notifications in OpsPilot-AI.",
 ];
 
 class GlobeBoundary extends Component<{ children: ReactNode; fallback: ReactNode }, { failed: boolean }> {
@@ -97,7 +97,7 @@ export function Skills() {
   return <section id="skills" data-section-theme="slate" className="relative overflow-hidden bg-[#04031f] py-24 text-white md:py-32">
     <div className="pointer-events-none absolute -right-36 top-20 h-[34rem] w-[34rem] rounded-full bg-cyan-300/[0.035] blur-[100px]"/>
     <div className="container relative z-10 mx-auto px-5 sm:px-8 lg:px-12">
-      <header className="mx-auto mb-10 max-w-6xl pb-8 md:mb-14 md:pb-10"><p className="font-mono text-[10px] uppercase tracking-[.27em] text-cyan-200">Technical skills</p><div className="mt-5 grid items-end gap-6 border-b border-indigo-100/20 pb-8 md:grid-cols-[1fr_.7fr]"><h2 className="text-[clamp(3.2rem,7vw,6.6rem)] font-semibold leading-[.86] tracking-[-.075em]">Backend, data<br/><span className="font-serif font-medium italic text-cyan-200">&amp; delivery stack.</span></h2><p className="max-w-xl text-[14px] leading-7 text-slate-300">Select a technology to see where it appears in Shashank’s internship or project work.</p></div></header>
+      <header className="mx-auto mb-10 max-w-6xl pb-8 md:mb-14 md:pb-10"><p className="font-mono text-[10px] uppercase tracking-[.27em] text-cyan-200">Technical skills</p><div className="mt-5 grid items-end gap-6 border-b border-indigo-100/20 pb-8 md:grid-cols-[1fr_.7fr]"><h2 className="text-[clamp(3.2rem,7vw,6.6rem)] font-semibold leading-[.86] tracking-[-.075em]">Microservices &amp;<br/><span className="font-serif font-medium italic text-cyan-200">distributed systems.</span></h2><p className="max-w-xl text-[14px] leading-7 text-slate-300">Explore the technologies behind Shashank’s system-design work, from race-safe service flows to event recovery and load-tested ingestion.</p></div></header>
       <div className="mx-auto mb-12 grid max-w-6xl items-center border-y border-indigo-200/20 bg-[#060521]/75 lg:grid-cols-[1.15fr_.85fr]">
         <div className="relative h-[390px] min-w-0 overflow-hidden sm:h-[520px]" aria-label="Interactive technology globe">
           <div className="pointer-events-none absolute left-4 top-4 z-10 font-mono text-[9px] uppercase tracking-[.16em] text-slate-300 sm:left-5 sm:top-5 sm:text-[10px]">Drag to rotate · Select a marker</div>

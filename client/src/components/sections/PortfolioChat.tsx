@@ -4,8 +4,8 @@ import { ArrowUp, MessageCircle, RotateCcw, Sparkles, Briefcase, Code2, Zap, Boo
 import { compactChatHistory, type ChatMessage } from "@shared/portfolio-chat";
 
 const starters = [
-  { icon: Briefcase, label: "Java backend fit", prompt: "Why is Shashank a strong Java backend candidate?" },
-  { icon: Zap,       label: "OpsPilot AI",      prompt: "Explain OpsPilot-AI in 30 seconds." },
+  { icon: Briefcase, label: "GoOn architecture", prompt: "How is GoOn designed, and how did Shashank test concurrency and recovery?" },
+  { icon: Zap,       label: "OpsPilot-AI",      prompt: "Explain OpsPilot-AI and include the conditions behind its performance results." },
   { icon: BookOpen,  label: "9X internship",     prompt: "What did Shashank work on at 9X IT Solutions?" },
   { icon: Code2,     label: "Android projects",  prompt: "Which projects show Android experience?" },
 ];
