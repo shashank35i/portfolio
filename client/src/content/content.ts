@@ -75,7 +75,7 @@ export const content = {
   about: {
     paragraphs: [
       "I’m a Java-focused software engineer. I graduated in June 2026 with a B.E. in Computer Science and Engineering from Saveetha School of Engineering (CGPA 8.5).",
-      "At 9X IT Solutions, I migrated Spring Boot APIs from session authentication to stateless JWT and centralized user, moderator, and admin authorization. DTO projections cut admin API payloads by 23%; pagination was associated with about 25% lower average latency and 20% higher throughput in JMeter tests.",
+      "At 9X IT Solutions, I migrated Spring Boot APIs from session authentication to stateless JWT and centralized user, moderator, and admin authorization. DTO projections cut admin API payloads by 23% (18.64 to 14.35 KB); a combined 10,000-record JMeter benchmark showed 25% lower average response time (320 to 240 ms) and 20% higher throughput (125 to 150 req/s).",
       "GoOn is my largest distributed-systems project: 10 Spring Boot services coordinate ride offers, driver assignment, live location, and payments through REST, gRPC, Kafka, Redis, and Keycloak. In documented race tests, each ride had one winner across 1,000 concurrent decisions on 20 rides, with zero server errors. I also built OpsPilot-AI and BookMyTicket.",
     ],
     now: "Java backend engineer focused on microservices, system design, and distributed systems, with measured work across GoOn, OpsPilot-AI, and internship APIs.",
@@ -269,14 +269,14 @@ export const content = {
       highlights: [
         "Designed 23 secure REST endpoints for incident, ownership, SLA, and analytics workflows.",
         "Built an at-least-once Kafka pipeline with transactional outbox, retries, DLT, and deduplication.",
-        "Redis cache-aside reduced repeated MySQL reads by 86.9% and average dashboard latency by 82%.",
+        "Redis cache-aside reduced repeated MySQL reads by 87% (2,301 to 301) and average dashboard latency by 82% (142 to 26 ms) over 100 sequential requests.",
         "Gemini flags incident-severity mismatches for human review and generates incident summaries and troubleshooting recommendations.",
         "Validated behavior with 43 JUnit/Mockito tests and a 15,000-request load run.",
       ],
       metrics: [
         "288 req/s · 15,000 dashboard requests · 50 concurrent clients · zero failures",
-        "86.9% fewer repeated MySQL reads · dashboard cache-aside workload",
-        "82% lower average dashboard latency · dashboard cache-aside workload",
+        "87% fewer repeated MySQL reads (2,301 → 301) · 100 sequential requests",
+        "82% lower average dashboard latency (142 → 26 ms) · 100 sequential requests",
         "43 automated tests",
       ],
       caseStudy: {
@@ -502,8 +502,8 @@ export const content = {
       description: [
         "Migrated Spring Boot REST APIs from session-based authentication to stateless JWT with protected-request token validation.",
         "Centralized user, moderator, and admin RBAC in Spring Security authorization rules across three controllers, replacing duplicated controller-level access checks.",
-        "Optimized Admin Dashboard queries with DTO projections, reducing API response payload size by 23%.",
-        "Added pagination to the admin user API. JMeter tests of the updated APIs showed about 25% lower average response time and 20% higher throughput.",
+        "Replaced full-entity queries with DTO projections on dashboard endpoints, reducing API response payload size by 23% (18.64 to 14.35 KB).",
+        "Added server-side pagination (Pageable) to the admin user list API; a combined 10,000-record JMeter benchmark reduced average response time by 25% (320 to 240 ms) and increased throughput by 20% (125 to 150 requests/s).",
       ],
       skills: ["Java", "Spring Boot", "Spring Security", "JWT", "RBAC", "MySQL", "JMeter"],
     },
@@ -531,7 +531,7 @@ export const content = {
   recognition: {
     certifications: [
       {
-        title: "Oracle Certified Java SE 17 Developer (1Z0-829)",
+        title: "Oracle Certified Professional, Java SE 17 Developer (1Z0-829)",
         issuer: "Oracle",
         url: "https://catalog-education.oracle.com/ords/certview/sharebadge?id=78B30B82628258B884E8C13041AD0EF603C872322708222C04E1A11355B843CF",
       },
@@ -557,7 +557,7 @@ export const content = {
       },
       {
         title: "LeetCode Knight",
-        award: "Knight · Weekly Contest 519: rank 272 of 41,784 (top 1%)",
+        award: "Knight (1915) · Weekly Contest 519: rank 272 of 41,784 (top 0.7%)",
         year: "2026",
         summary: "Contest result, global ranking.",
         url: "https://leetcode.com/contest/weekly-contest-519/ranking/?region=global_v2",

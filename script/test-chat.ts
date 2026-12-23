@@ -9,9 +9,9 @@ assert.match(PORTFOLIO_CONTEXT, /Languages: Java is primary; SQL, JavaScript and
 assert.match(PORTFOLIO_CONTEXT, /GoOn — Ride-Hailing Microservices Platform/);
 assert.match(PORTFOLIO_CONTEXT, /one winner per ride and zero server errors/);
 assert.match(PORTFOLIO_CONTEXT, /three Docker replicas .* 219 to 327 requests\/sec .* p95 latency from 2,300 to 180 ms .* 0% errors in JMeter on one laptop/);
-assert.match(PORTFOLIO_CONTEXT, /JMeter tests of the updated APIs showed about 25% lower average response time and about 20% higher throughput after pagination/);
+assert.match(PORTFOLIO_CONTEXT, /Combined JMeter benchmark .* 10,000 records reduced average API response time by 25% \(320 to 240 ms\) and increased throughput by 20% \(125 to 150 requests\/s\)/);
 assert.match(PORTFOLIO_CONTEXT, /Phone: \+91 9866628716/);
-assert.match(PORTFOLIO_CONTEXT, /Weekly Contest 519 rank 272 of 41,784 \(top 1% globally\)/);
+assert.match(PORTFOLIO_CONTEXT, /Weekly Contest 519 rank 272 of 41,784 \(top 0\.7% globally\)/);
 assert.match(PORTFOLIO_CONTEXT, /15,000-request dashboard API run with 50 concurrent clients/);
 assert.doesNotMatch(PORTFOLIO_CONTEXT, /531 problems solved|1915\.12|36,364 of 883,546|shashank3549|4\.24%/);
 assert.match(PORTFOLIO_CONTEXT, /does not attribute these results to MySQL EXPLAIN analysis, indexing or join tuning/);

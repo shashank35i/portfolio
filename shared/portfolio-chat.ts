@@ -32,7 +32,7 @@ Identity and contact:
 - Phone: +91 9866628716.
 - GitHub: https://github.com/shashank35i .
 - LinkedIn: https://www.linkedin.com/in/shashank35i/ .
-- LeetCode: Knight; contest rating 1915; Weekly Contest 519 rank 272 of 41,784 (top 1% globally); https://leetcode.com/u/shashank35i/ . The latest resume does not state a solved-problem count.
+- LeetCode: Knight; contest rating 1915; Weekly Contest 519 rank 272 of 41,784 (top 0.7% globally); https://leetcode.com/u/shashank35i/ . The latest resume does not state a solved-problem count.
 - Portfolio: https://portfolio-2yo.pages.dev/ .
 
 Technical skills:
@@ -56,14 +56,14 @@ Experience:
 - Software Engineer Intern at 9X IT Solutions, Hyderabad, Oct 2025-Mar 2026.
 - Migrated Spring Boot REST APIs from session-based authentication to stateless JWT, reconfiguring Spring Security for token validation on protected requests.
 - Centralized user, moderator and admin RBAC in Spring Security authorization rules across three controllers, replacing duplicated controller-level access checks.
-- Optimized Admin Dashboard queries with DTO projections to fetch only response-required fields, reducing API response payload size by 23%.
-- Added pagination to the admin user API to cap records returned per request and avoid loading the full user dataset.
-- JMeter tests of the updated APIs showed about 25% lower average response time and about 20% higher throughput after pagination. The resume does not attribute these results to MySQL EXPLAIN analysis, indexing or join tuning; do not claim those activities.
+- Replaced full-entity queries with DTO projections on other dashboard endpoints, reducing response payload size by 23% (18.64 to 14.35 KB).
+- Collaborated with frontend developers to implement server-side pagination for the admin dashboard user list endpoint using Spring Data JPA Pageable.
+- Combined JMeter benchmark of the user-list and DTO-based endpoints with 10,000 records reduced average API response time by 25% (320 to 240 ms) and increased throughput by 20% (125 to 150 requests/s). The resume does not attribute these results to MySQL EXPLAIN analysis, indexing or join tuning; do not claim those activities.
 
 OpsPilot-AI — Incident Response Platform:
 - Repository: https://github.com/shashank35i/OpsPilot-AI . Live demo: https://d231036zukeq44.cloudfront.net .
 - Stack: Java, Spring Boot, Kafka, Redis, MySQL, AWS and Gemini. A transactional MySQL outbox, retries and DLT drive Kafka and WebSocket/STOMP incident alerts. Gemini flags severity mismatches for human review and creates incident summaries and troubleshooting recommendations.
-- Redis cache-aside reduced average dashboard latency by 82% and repeated MySQL reads by 86.9%.
+- Redis cache-aside reduced average dashboard latency by 82% (142 to 26 ms) and MySQL reads by 87% (2,301 to 301) over 100 sequential requests.
 - JMeter sustained 288 requests/sec with zero failures for a 15,000-request dashboard API run with 50 concurrent clients. Keep this exact benchmark scope; it does not describe GoOn or all endpoints.
 - The portfolio also documents 23 REST endpoints and 43 JUnit/Mockito tests across authentication, RBAC, incidents, caching, SLA scheduling and Kafka reliability.
 - GitHub Actions, Docker, Bash deployment and AWS EC2/RDS/S3/CloudFront.
@@ -78,11 +78,11 @@ Education:
 - Do not infer a B.E. start date or coursework; these are absent from the latest resume.
 
 Certifications and achievements:
-- Oracle Certified Java SE 17 Developer, exam 1Z0-829.
+- Oracle Certified Professional, Java SE 17 Developer, exam 1Z0-829.
 - AWS Certified Cloud Practitioner.
 - YuKeSong2025: Winner, International Hackathon. Certificate: https://drive.google.com/file/d/1NvlboR7oCccHU48Fu5SXeq5ftVamBuJn/view?usp=drive_link .
 - Adobe India Hackathon: Finalist.
-- LeetCode Knight, contest rating 1915; Weekly Contest 519 rank 272 of 41,784 (top 1% globally). The current resume does not state a solved-problem total or profile-wide rank, so do not invent either.
+- LeetCode Knight, contest rating 1915; Weekly Contest 519 rank 272 of 41,784 (top 0.7% globally). The current resume does not state a solved-problem total or profile-wide rank, so do not invent either.
 `;
 
 export function validateChatBody(body: unknown): { ok: true; messages: ChatMessage[] } | { ok: false; code: string; message: string } {

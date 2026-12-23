@@ -28,8 +28,8 @@ function FlagshipDossier({ kind, onOpen }: { kind: "goon" | "ops" | "ticket"; on
     ["219 → 327 req/s", "GPS JMeter · 3 replicas · p95 2,300 → 180 ms · 0% errors · one laptop"],
   ] : ops ? [
     ["288 req/s", "15,000 dashboard requests · 50 concurrent clients · 0 failures"],
-    ["86.9% fewer", "repeated MySQL reads · dashboard workload"],
-    ["82% lower", "average dashboard latency · Redis cache-aside"],
+    ["87% fewer", "MySQL reads (2,301 → 301) · 100 sequential requests"],
+    ["82% lower", "avg dashboard latency (142 → 26 ms) · Redis cache-aside"],
     ["43 tests", "JUnit / Mockito"],
   ] : [["93.0%", "OCR exact match · 500 labeled plate images"], ["3", "role-specific workflows"], ["One-time QR", "ticket validation"], ["Razorpay", "payment integration"]];
   const tags = project.tags;
