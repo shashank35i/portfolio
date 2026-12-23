@@ -161,13 +161,13 @@ export const content = {
         "Across 1,000 concurrent accept/decline calls on 20 rides, tests produced one winner per ride and zero server errors; 10 one-driver/two-ride races produced zero double bookings.",
         "Idempotency keys, a transactional outbox, and a one-active-ride-per-customer database claim made 200 same-key requests create one ride.",
         "After RideService was force-killed mid-load, all 194 acknowledged bookings reached Kafka; replay produced zero duplicate offers.",
-        "For GPS ingestion, three Docker replicas behind Spring Cloud Gateway with parallel Kafka publishing increased JMeter throughput from 119 to 327 req/s and reduced p95 from 249 to 180 ms, with 0% errors on one laptop.",
+        "For GPS ingestion, scaling to three Docker replicas behind Spring Cloud Gateway with parallel Kafka publishing increased JMeter throughput from 219 to 327 req/s (+49%) and reduced p95 from 2,300 to 180 ms (−92%), with 0% errors on one laptop (250 threads, pacing off).",
       ],
       metrics: [
         "1 winner per ride · 1,000 concurrent decisions across 20 rides · 0 server errors",
         "0 double bookings · 10 one-driver/two-ride races",
         "200 same-key requests created 1 ride",
-        "GPS JMeter: 119 → 327 req/s · 3 replicas · p95 249 → 180 ms · 0% errors · one laptop",
+        "GPS JMeter: 219 → 327 req/s (+49%) · 3 replicas · p95 2,300 → 180 ms · 0% errors · one laptop",
       ],
       caseStudy: {
         problem:
@@ -181,7 +181,7 @@ export const content = {
           "10 one-driver/two-ride races: zero double bookings.",
           "200 requests with one idempotency key: one ride created.",
           "Force-kill recovery test: all 194 acknowledged bookings reached Kafka; replay created zero duplicate offers.",
-          "GPS JMeter test: 119 to 327 req/s, p95 249 to 180 ms, and 0% errors using three Docker replicas on one laptop.",
+          "GPS JMeter test: 219 to 327 req/s (+49%), p95 2,300 to 180 ms (−92%), and 0% errors scaling from one to three Docker replicas on one laptop (250 threads, pacing off, parallel publish).",
         ],
         learnings: [
           "A lock order and a database uniqueness constraint make concurrency safety explicit rather than timing-dependent.",

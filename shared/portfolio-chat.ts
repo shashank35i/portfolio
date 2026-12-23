@@ -49,7 +49,7 @@ GoOn — Ride-Hailing Microservices Platform:
 - Race-safe assignment uses pessimistic row locks in Ride-then-Offer order and a unique driver-assignment constraint. Across 1,000 concurrent accept/decline calls on 20 rides, tests produced one winner per ride and zero server errors. Ten one-driver/two-ride races produced zero double bookings.
 - Retry safety uses idempotency keys, a transactional outbox and a one-active-ride-per-customer database claim; 200 requests with the same key created one ride.
 - Recovery test: RideService was force-killed mid-load; all 194 acknowledged bookings reached Kafka and event replay produced zero duplicate offers.
-- GPS-ingestion test: three Docker replicas behind Spring Cloud Gateway with parallel Kafka publishing increased throughput from 119 to 327 requests/sec and reduced p95 latency from 249 to 180 ms, with 0% errors in JMeter on one laptop. Keep all these test conditions attached to the result.
+- GPS-ingestion test: scaling from one to three Docker replicas behind Spring Cloud Gateway with parallel Kafka publishing (250 threads, pacing off, 20 driver IDs) increased throughput from 219 to 327 requests/sec (+49%) and reduced p95 latency from 2,300 to 180 ms (−92%), with 0% errors in JMeter on one laptop. Keep all these test conditions attached to the result.
 - Do not infer overall uptime, production traffic, deployment scale, or latency for the full platform.
 
 Experience:

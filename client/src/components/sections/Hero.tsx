@@ -7,7 +7,7 @@ import { useLocation } from "wouter";
 const proof = [
   { value: "10", label: "GoOn Spring Boot services" },
   { value: "1 / ride", label: "winner across 1,000 concurrent decisions on 20 rides" },
-  { value: "327 req/s", label: "GPS JMeter · 3 replicas · p95 249 → 180 ms · 0% errors · one laptop" },
+  { value: "327 req/s", label: "GPS JMeter · 3 replicas · p95 2,300 → 180 ms · 0% errors · one laptop" },
 ];
 
 const ease = [0.16, 1, 0.3, 1] as [number, number, number, number];

@@ -4,7 +4,7 @@ import { content } from "@/content/content";
 const stats = [
   { value: "10", label: "GoOn services using REST, gRPC, Kafka" },
   { value: "1,000", label: "concurrent decisions · 20 rides · one winner per ride · 0 server errors" },
-  { value: "119 → 327", label: "GPS JMeter req/s · 3 replicas · p95 249 → 180 ms · 0% errors · one laptop" },
+  { value: "219 → 327", label: "GPS JMeter req/s · 3 replicas · p95 2,300 → 180 ms · 0% errors · one laptop" },
   { value: "200 → 1", label: "same-key idempotency requests created one ride" },
 ];
 

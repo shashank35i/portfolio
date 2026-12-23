@@ -25,7 +25,7 @@ function FlagshipDossier({ kind, onOpen }: { kind: "goon" | "ops" | "ticket"; on
     ["1 winner / ride", "1,000 concurrent decisions · 20 rides · 0 server errors"],
     ["0 double bookings", "10 one-driver / two-ride race tests"],
     ["200 → 1 ride", "same-key idempotency requests"],
-    ["119 → 327 req/s", "GPS JMeter · 3 replicas · p95 249 → 180 ms · 0% errors · one laptop"],
+    ["219 → 327 req/s", "GPS JMeter · 3 replicas · p95 2,300 → 180 ms · 0% errors · one laptop"],
   ] : ops ? [
     ["288 req/s", "15,000 dashboard requests · 50 concurrent clients · 0 failures"],
     ["86.9% fewer", "repeated MySQL reads · dashboard workload"],
